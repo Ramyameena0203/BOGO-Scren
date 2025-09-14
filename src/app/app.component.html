@@ -1,0 +1,155 @@
+<div class="page-wrapper">
+  <div class="offer-container">
+    <h2 class="divider">
+      <span>YAY! It’s BOGO</span>
+    </h2>
+
+    <!-- 1 Unit -->
+    <div class="offer-card" [class.selected]="selectedUnits === 1">
+      <div class="unit-option">
+        <input
+          type="radio"
+          name="units"
+          id="unit1"
+          (change)="selectUnits(1, 10, 10)"
+          [checked]="selectedUnits === 1"
+        />
+        <label for="unit1" class="unit-label">
+          <div class="left">
+            <div class="top">
+              <span class="unit">1 Unit</span>
+              <span class="discount">10% Off</span>
+            </div>
+            <div class="subtext">Standard Price</div>
+          </div>
+          <div class="right">
+            <div class="new-price">$10.00 USD</div>
+            <div class="old-price">$24.00 USD</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="options" *ngIf="selectedUnits === 1">
+        <div class="options-header">
+          <span></span>
+          <span>Size</span>
+          <span>Colour</span>
+        </div>
+
+        <div class="option-row" *ngFor="let item of [1, 2]; let i = index">
+          <label class="row-label">#{{ i + 1 }}</label>
+
+          <select [(ngModel)]="selectedOptions[i].size">
+            <option *ngFor="let s of sizes" [value]="s">{{ s }}</option>
+          </select>
+
+          <select [(ngModel)]="selectedOptions[i].color">
+            <option *ngFor="let c of colors" [value]="c">{{ c }}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 Units -->
+    <div class="offer-card" [class.selected]="selectedUnits === 2">
+      <div class="unit-option">
+        <input
+          type="radio"
+          name="units"
+          id="unit2"
+          (change)="selectUnits(2, 18, 20)"
+          [checked]="selectedUnits === 2"
+        />
+        <label for="unit2" class="unit-label">
+          <div class="left">
+            <div class="top">
+              <span class="unit">2 Unit</span>
+              <span class="tag">MOST POPULAR</span>
+              <span class="discount">20% Off</span>
+            </div>
+          </div>
+          <div class="right">
+            <div class="new-price">$18.00 USD</div>
+            <div class="old-price">$24.00 USD</div>
+          </div>
+        </label>
+      </div>
+
+      <!-- Size & Colour dropdowns -->
+      <div class="options" *ngIf="selectedUnits === 2">
+        <div class="options-header">
+          <span></span>
+          <span>Size</span>
+          <span>Colour</span>
+        </div>
+
+        <div class="option-row" *ngFor="let item of [1, 2]; let i = index">
+          <label class="row-label">#{{ i + 1 }}</label>
+
+          <select [(ngModel)]="selectedOptions[i].size">
+            <option *ngFor="let s of sizes" [value]="s">{{ s }}</option>
+          </select>
+
+          <select [(ngModel)]="selectedOptions[i].color">
+            <option *ngFor="let c of colors" [value]="c">{{ c }}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 Units -->
+    <div class="offer-card" [class.selected]="selectedUnits === 3">
+      <div class="unit-option">
+        <input
+          type="radio"
+          name="units"
+          id="unit3"
+          (change)="selectUnits(3, 24, 30)"
+          [checked]="selectedUnits === 3"
+        />
+        <label for="unit3" class="unit-label">
+          <div class="left">
+            <div class="top">
+              <span class="unit">3 Unit</span>
+              <span class="discount">30% Off</span>
+            </div>
+            <!-- <div class="subtext">Standard Price</div> -->
+          </div>
+          <div class="right">
+            <div class="new-price">$24.00 USD</div>
+            <div class="old-price">$24.00 USD</div>
+          </div>
+        </label>
+      </div>
+
+      <div class="options" *ngIf="selectedUnits === 3">
+        <div class="options-header">
+          <span></span>
+          <span>Size</span>
+          <span>Colour</span>
+        </div>
+
+        <div class="option-row" *ngFor="let item of [1, 2]; let i = index">
+          <label class="row-label">#{{ i + 1 }}</label>
+
+          <select [(ngModel)]="selectedOptions[i].size">
+            <option *ngFor="let s of sizes" [value]="s">{{ s }}</option>
+          </select>
+
+          <select [(ngModel)]="selectedOptions[i].color">
+            <option *ngFor="let c of colors" [value]="c">{{ c }}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <div class="free-delivery">
+        <p class="free">Free Delivery</p>
+        <p class="total">Total: ${{ totalPrice }} USD</p>
+      </div>
+      <button class="cart-btn"><span class="plus">+</span> Add to Cart</button>
+    </div>
+  </div>
+</div>
